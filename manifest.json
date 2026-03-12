@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Flipkart Price Tracker",
+  "version": "1.0",
+  "description": "Tracks price history on Flipkart and notifies on price drops.",
+  "permissions": [
+    "storage",
+    "notifications"
+  ],
+  "host_permissions": [
+    "*://*.flipkart.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Flipkart Price Tracker"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.flipkart.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

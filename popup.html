@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Relying on a robust system stack Instead of external fonts to maintain high performance and avoid Manifest V3 CSP issues -->
+  <link rel="stylesheet" href="styles.css">
+  <title>Price Tracker</title>
+</head>
+<body>
+  <div class="app-wrapper">
+    <div class="header">
+      <div class="logo-icon"></div>
+      <h2>Flipkart Tracker</h2>
+    </div>
+    
+    <div id="status-container" class="state-container">
+      <div class="spinner"></div>
+      <p id="status-message">Scanning page...</p>
+    </div>
+
+    <div id="product-container" class="hidden">
+      <h3 id="product-title" class="truncate" title=""></h3>
+      
+      <div class="price-card">
+        <span class="price-label">Current Deal</span>
+        <div class="price-value">₹<span id="current-price-val">0</span></div>
+      </div>
+      
+      <div class="chart-container">
+        <div class="chart-header">
+          <span>Price History</span>
+          <span class="badge">Live</span>
+        </div>
+        <canvas id="priceChart"></canvas>
+      </div>
+
+      <div class="target-container">
+        <label for="target-price">Alert me when price drops below</label>
+        <div class="input-row">
+          <span class="currency-prefix">₹</span>
+          <input type="number" id="target-price" placeholder="e.g. 500">
+          <button id="save-target">Set Alert</button>
+        </div>
+        <div id="target-status"></div>
+      </div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
